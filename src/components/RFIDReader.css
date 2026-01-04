@@ -1,0 +1,135 @@
+.rfid-reader {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+}
+
+.rfid-device {
+  background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+  border: 3px solid #1a252f;
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+.rfid-icon {
+  color: #3498db;
+  filter: drop-shadow(0 2px 8px rgba(52, 152, 219, 0.4));
+}
+
+.rfid-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #95a5a6;
+  letter-spacing: 1px;
+}
+
+.scan-waves {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid #3498db;
+  border-radius: 50%;
+  opacity: 0;
+  animation: waveExpand 2s ease-out infinite;
+}
+
+.wave:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.wave:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes waveExpand {
+  0% {
+    width: 40px;
+    height: 40px;
+    opacity: 0.8;
+  }
+  100% {
+    width: 150px;
+    height: 150px;
+    opacity: 0;
+  }
+}
+
+.rfid-status-indicator {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.status-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #555;
+  transition: all 0.3s ease;
+}
+
+.status-light.idle {
+  background: #95a5a6;
+}
+
+.status-light.scanning {
+  background: #3498db;
+  box-shadow: 0 0 10px rgba(52, 152, 219, 0.8);
+  animation: statusPulse 1s ease-in-out infinite;
+}
+
+.status-light.valid {
+  background: #00cc44;
+  box-shadow: 0 0 10px rgba(0, 204, 68, 0.8);
+}
+
+.status-light.invalid {
+  background: #ff4d4d;
+  box-shadow: 0 0 10px rgba(255, 77, 77, 0.8);
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.status-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

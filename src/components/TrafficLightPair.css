@@ -1,0 +1,86 @@
+.traffic-light {
+  position: absolute;
+  top: -80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 40;
+}
+
+.traffic-light.entry-light {
+  left: 120px;
+}
+
+.traffic-light.exit-light {
+  right: 120px;
+}
+
+.light-housing {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 3px solid #0a0a0a;
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.6),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+.light {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.light.red {
+  background: radial-gradient(circle at 30% 30%, #4d1a1a, #1a0000);
+}
+
+.light.red.active {
+  background: radial-gradient(circle at 30% 30%, #ff6666, #cc0000);
+  box-shadow:
+    0 0 20px rgba(255, 77, 77, 0.8),
+    0 0 40px rgba(255, 77, 77, 0.4),
+    inset 0 0 10px rgba(255, 255, 255, 0.3);
+  border-color: #ff4d4d;
+}
+
+.light.green {
+  background: radial-gradient(circle at 30% 30%, #1a4d1a, #001a00);
+}
+
+.light.green.active {
+  background: radial-gradient(circle at 30% 30%, #66ff66, #00cc00);
+  box-shadow:
+    0 0 20px rgba(0, 204, 68, 0.8),
+    0 0 40px rgba(0, 204, 68, 0.4),
+    inset 0 0 10px rgba(255, 255, 255, 0.3);
+  border-color: #00cc44;
+  animation: greenPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes greenPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.light-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffa500;
+  letter-spacing: 1px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+}

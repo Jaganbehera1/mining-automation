@@ -1,0 +1,109 @@
+.boom-barrier {
+  position: absolute;
+  bottom: 60px;
+  z-index: 45;
+}
+
+.boom-barrier.entry-barrier {
+  left: 140px;
+}
+
+.boom-barrier.exit-barrier {
+  right: 140px;
+}
+
+.barrier-post {
+  position: relative;
+  width: 20px;
+}
+
+.post-base {
+  width: 40px;
+  height: 8px;
+  background: linear-gradient(135deg, #333 0%, #1a1a1a 100%);
+  border-radius: 4px;
+  margin-left: -10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.post-body {
+  width: 20px;
+  height: 100px;
+  background: linear-gradient(90deg, #555 0%, #333 50%, #555 100%);
+  border: 2px solid #222;
+  border-radius: 4px;
+  box-shadow:
+    inset 2px 0 4px rgba(255, 255, 255, 0.1),
+    inset -2px 0 4px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.barrier-arm {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 120px;
+  height: 20px;
+  transform-origin: left center;
+  transition: transform 1s ease-in-out;
+}
+
+.barrier-arm.closed {
+  transform: rotate(0deg);
+}
+
+.barrier-arm.open {
+  transform: rotate(-90deg);
+}
+
+.arm-stripes {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+  border: 2px solid #a93226;
+  border-radius: 4px;
+  display: flex;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.stripe {
+  flex: 1;
+  background: white;
+  margin: 0 2px;
+  opacity: 0.9;
+}
+
+.stripe:nth-child(even) {
+  opacity: 0;
+}
+
+.arm-tip {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, #ffeb3b 0%, #ffc107 100%);
+  border: 2px solid #f57f17;
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px rgba(255, 235, 59, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.boom-barrier.exit-barrier .barrier-arm {
+  left: auto;
+  right: 20px;
+  transform-origin: right center;
+}
+
+.boom-barrier.exit-barrier .barrier-arm.closed {
+  transform: rotate(0deg) scaleX(-1);
+}
+
+.boom-barrier.exit-barrier .barrier-arm.open {
+  transform: rotate(-90deg) scaleX(-1);
+}
